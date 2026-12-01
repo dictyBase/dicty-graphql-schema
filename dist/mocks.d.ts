@@ -1158,6 +1158,21 @@ export type CreateOrderMutation = {
         id: string;
     } | null;
 };
+export type UpdateStrainMutationVariables = Exact<{
+    id: Scalars['ID']['input'];
+    input: UpdateStrainInput;
+}>;
+export type UpdateStrainMutation = {
+    __typename?: 'Mutation';
+    updateStrain?: {
+        __typename?: 'Strain';
+        id: string;
+        updated_by: {
+            __typename?: 'User';
+            id: string;
+        };
+    } | null;
+};
 export type AddStrainPhenotypeMutationVariables = Exact<{
     strainId: Scalars['ID']['input'];
     input: AddStrainPhenotypeInput;
@@ -2083,6 +2098,22 @@ export declare const mockUpdateGeneGeneralInfoMutation: (resolver: GraphQLRespon
  * )
  */
 export declare const mockCreateOrderMutation: (resolver: GraphQLResponseResolver<CreateOrderMutation, CreateOrderMutationVariables>, options?: RequestHandlerOptions) => import("msw").GraphQLHandler;
+/**
+ * @param resolver A function that accepts [resolver arguments](https://mswjs.io/docs/api/graphql#resolver-argument) and must always return the instruction on what to do with the intercepted request. ([see more](https://mswjs.io/docs/concepts/response-resolver#resolver-instructions))
+ * @param options Options object to customize the behavior of the mock. ([see more](https://mswjs.io/docs/api/graphql#handler-options))
+ * @see https://mswjs.io/docs/basics/response-resolver
+ * @example
+ * mockUpdateStrainMutation(
+ *   ({ query, variables }) => {
+ *     const { id, input } = variables;
+ *     return HttpResponse.json({
+ *       data: { updateStrain }
+ *     })
+ *   },
+ *   requestOptions
+ * )
+ */
+export declare const mockUpdateStrainMutation: (resolver: GraphQLResponseResolver<UpdateStrainMutation, UpdateStrainMutationVariables>, options?: RequestHandlerOptions) => import("msw").GraphQLHandler;
 /**
  * @param resolver A function that accepts [resolver arguments](https://mswjs.io/docs/api/graphql#resolver-argument) and must always return the instruction on what to do with the intercepted request. ([see more](https://mswjs.io/docs/concepts/response-resolver#resolver-instructions))
  * @param options Options object to customize the behavior of the mock. ([see more](https://mswjs.io/docs/api/graphql#handler-options))
