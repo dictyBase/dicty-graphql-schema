@@ -1,3 +1,12 @@
+mutation UpdateStrain($id: ID!, $input: UpdateStrainInput!) {
+  updateStrain(id: $id, input: $input) {
+    id
+    updated_by {
+      id
+    }
+  }
+}
+
 mutation AddStrainPhenotype($strainId: ID!, $input: AddStrainPhenotypeInput!) {
   addStrainPhenotype(strainId: $strainId, input: $input) {
     id

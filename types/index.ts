@@ -1253,6 +1253,14 @@ export type CreateOrderMutationVariables = Exact<{
 
 export type CreateOrderMutation = { __typename?: 'Mutation', createOrder?: { __typename?: 'Order', id: string } | null };
 
+export type UpdateStrainMutationVariables = Exact<{
+  id: Scalars['ID']['input'];
+  input: UpdateStrainInput;
+}>;
+
+
+export type UpdateStrainMutation = { __typename?: 'Mutation', updateStrain?: { __typename?: 'Strain', id: string, updated_by: { __typename?: 'User', id: string } } | null };
+
 export type AddStrainPhenotypeMutationVariables = Exact<{
   strainId: Scalars['ID']['input'];
   input: AddStrainPhenotypeInput;
@@ -1810,6 +1818,43 @@ export function useCreateOrderMutation(baseOptions?: Apollo.MutationHookOptions<
 export type CreateOrderMutationHookResult = ReturnType<typeof useCreateOrderMutation>;
 export type CreateOrderMutationResult = Apollo.MutationResult<CreateOrderMutation>;
 export type CreateOrderMutationOptions = Apollo.BaseMutationOptions<CreateOrderMutation, CreateOrderMutationVariables>;
+export const UpdateStrainDocument = gql`
+    mutation UpdateStrain($id: ID!, $input: UpdateStrainInput!) {
+  updateStrain(id: $id, input: $input) {
+    id
+    updated_by {
+      id
+    }
+  }
+}
+    `;
+export type UpdateStrainMutationFn = Apollo.MutationFunction<UpdateStrainMutation, UpdateStrainMutationVariables>;
+
+/**
+ * __useUpdateStrainMutation__
+ *
+ * To run a mutation, you first call `useUpdateStrainMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateStrainMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateStrainMutation, { data, loading, error }] = useUpdateStrainMutation({
+ *   variables: {
+ *      id: // value for 'id'
+ *      input: // value for 'input'
+ *   },
+ * });
+ */
+export function useUpdateStrainMutation(baseOptions?: Apollo.MutationHookOptions<UpdateStrainMutation, UpdateStrainMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<UpdateStrainMutation, UpdateStrainMutationVariables>(UpdateStrainDocument, options);
+      }
+export type UpdateStrainMutationHookResult = ReturnType<typeof useUpdateStrainMutation>;
+export type UpdateStrainMutationResult = Apollo.MutationResult<UpdateStrainMutation>;
+export type UpdateStrainMutationOptions = Apollo.BaseMutationOptions<UpdateStrainMutation, UpdateStrainMutationVariables>;
 export const AddStrainPhenotypeDocument = gql`
     mutation AddStrainPhenotype($strainId: ID!, $input: AddStrainPhenotypeInput!) {
   addStrainPhenotype(strainId: $strainId, input: $input) {
