@@ -87,6 +87,16 @@ export const CreateOrder = gql`
   }
 }
     `;
+export const CreateStrain = gql`
+    mutation CreateStrain($input: CreateStrainInput!) {
+  createStrain(input: $input) {
+    id
+    created_by {
+      id
+    }
+  }
+}
+    `;
 export const UpdateStrain = gql`
     mutation UpdateStrain($id: ID!, $input: UpdateStrainInput!) {
   updateStrain(id: $id, input: $input) {

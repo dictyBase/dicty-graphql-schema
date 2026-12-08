@@ -6,6 +6,7 @@ export declare const DeleteContent: import("graphql").DocumentNode;
 export declare const CreateGeneGeneralInfo: import("graphql").DocumentNode;
 export declare const UpdateGeneGeneralInfo: import("graphql").DocumentNode;
 export declare const CreateOrder: import("graphql").DocumentNode;
+export declare const CreateStrain: import("graphql").DocumentNode;
 export declare const UpdateStrain: import("graphql").DocumentNode;
 export declare const AddStrainPhenotype: import("graphql").DocumentNode;
 export declare const UpdateStrainPhenotype: import("graphql").DocumentNode;
