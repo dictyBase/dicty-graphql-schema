@@ -23,6 +23,7 @@ export type Scalars = {
 
 export type AddStrainPhenotypeInput = {
   assay?: InputMaybe<Scalars['String']['input']>;
+  created_by: Scalars['String']['input'];
   environment?: InputMaybe<Scalars['String']['input']>;
   notes?: InputMaybe<Scalars['String']['input']>;
   phenotype: Scalars['String']['input'];
