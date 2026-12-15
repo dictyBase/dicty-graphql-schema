@@ -1,0 +1,20 @@
+query ListOntologies(
+  $namespace: String!
+  $searchTerm: String!
+  $limit: Int
+  $include_obsolete: Boolean
+) {
+  listOntologies(
+    namespace: $namespace
+    searchTerm: $searchTerm
+    limit: $limit
+    include_obsolete: $include_obsolete
+  ) {
+    id
+    name
+    ontology
+    definition
+    is_obsolete
+    score
+  }
+}

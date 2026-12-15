@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UserByEmail = exports.ListPhenotypeAssays = exports.ListPhenotypeEnvironments = exports.ListPhenotypes = exports.ListRecentStrains = exports.ListRecentPlasmids = exports.Strain = exports.Plasmid = exports.PlasmidListFilter = exports.ListPlasmidsInventory = exports.ListStrainsInventory = exports.ListBacterialStrains = exports.ListStrainsWithPhenotype = exports.StrainList = exports.ListStockSuggestions = exports.SearchPhenotypes = exports.RecentStockSearches = exports.SearchStocks = exports.ListPublicationsWithGene = exports.ListRecentPublications = exports.Publication = exports.ListStrainsWithGene = exports.GeneOntologyAnnotation = exports.ListPublicationsWithGeneSummary = exports.GeneOntologyAnnotationSummary = exports.GeneGeneralInformationSummary = exports.ListOrganisms = exports.Content = exports.ContentBySlug = exports.ListContentByNamespace = exports.UpdateUser = exports.CreateUser = exports.UploadFile = exports.UpdateStrainPhenotype = exports.AddStrainPhenotype = exports.UpdateStrain = exports.CreateStrain = exports.CreateOrder = exports.UpdateGeneGeneralInfo = exports.CreateGeneGeneralInfo = exports.DeleteContent = exports.UpdateContent = exports.CreateContent = exports.Logout = exports.Login = void 0;
+exports.UserByEmail = exports.ListPhenotypeAssays = exports.ListPhenotypeEnvironments = exports.ListPhenotypes = exports.ListRecentStrains = exports.ListRecentPlasmids = exports.Strain = exports.Plasmid = exports.PlasmidListFilter = exports.ListPlasmidsInventory = exports.ListStrainsInventory = exports.ListBacterialStrains = exports.ListStrainsWithPhenotype = exports.StrainList = exports.ListStockSuggestions = exports.SearchPhenotypes = exports.RecentStockSearches = exports.SearchStocks = exports.ListPublicationsWithGene = exports.ListRecentPublications = exports.Publication = exports.ListOntologies = exports.ListStrainsWithGene = exports.GeneOntologyAnnotation = exports.ListPublicationsWithGeneSummary = exports.GeneOntologyAnnotationSummary = exports.GeneGeneralInformationSummary = exports.ListOrganisms = exports.Content = exports.ContentBySlug = exports.ListContentByNamespace = exports.UpdateUser = exports.CreateUser = exports.UploadFile = exports.UpdateStrainPhenotype = exports.AddStrainPhenotype = exports.UpdateStrain = exports.CreateStrain = exports.CreateOrder = exports.UpdateGeneGeneralInfo = exports.CreateGeneGeneralInfo = exports.DeleteContent = exports.UpdateContent = exports.CreateContent = exports.Logout = exports.Login = void 0;
 const graphql_tag_1 = require("graphql-tag");
 exports.Login = (0, graphql_tag_1.default) `
     mutation Login($input: LoginInput!) {
@@ -368,6 +368,23 @@ exports.ListStrainsWithGene = (0, graphql_tag_1.default) `
         }
       }
     }
+  }
+}
+    `;
+exports.ListOntologies = (0, graphql_tag_1.default) `
+    query ListOntologies($namespace: String!, $searchTerm: String!, $limit: Int, $include_obsolete: Boolean) {
+  listOntologies(
+    namespace: $namespace
+    searchTerm: $searchTerm
+    limit: $limit
+    include_obsolete: $include_obsolete
+  ) {
+    id
+    name
+    ontology
+    definition
+    is_obsolete
+    score
   }
 }
     `;

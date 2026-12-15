@@ -369,6 +369,23 @@ export const ListStrainsWithGene = gql`
   }
 }
     `;
+export const ListOntologies = gql`
+    query ListOntologies($namespace: String!, $searchTerm: String!, $limit: Int, $include_obsolete: Boolean) {
+  listOntologies(
+    namespace: $namespace
+    searchTerm: $searchTerm
+    limit: $limit
+    include_obsolete: $include_obsolete
+  ) {
+    id
+    name
+    ontology
+    definition
+    is_obsolete
+    score
+  }
+}
+    `;
 export const Publication = gql`
     query Publication($id: ID!) {
   publication(id: $id) {

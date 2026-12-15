@@ -1,0 +1,15 @@
+# Ontology represents a matching ontology term returned by listOntologies.
+type Ontology {
+  # Ontology term identifier.
+  id: ID!
+  # Human-readable term name/label.
+  name: String!
+  # Ontology namespace to which this term belongs.
+  ontology: String!
+  # Term definition, empty when not available.
+  definition: String!
+  # Whether the ontology term is deprecated/obsolete.
+  is_obsolete: Boolean!
+  # Relevance rank score for the search match.
+  score: Float!
+}

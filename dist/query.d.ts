@@ -22,6 +22,7 @@ export declare const GeneOntologyAnnotationSummary: import("graphql").DocumentNo
 export declare const ListPublicationsWithGeneSummary: import("graphql").DocumentNode;
 export declare const GeneOntologyAnnotation: import("graphql").DocumentNode;
 export declare const ListStrainsWithGene: import("graphql").DocumentNode;
+export declare const ListOntologies: import("graphql").DocumentNode;
 export declare const Publication: import("graphql").DocumentNode;
 export declare const ListRecentPublications: import("graphql").DocumentNode;
 export declare const ListPublicationsWithGene: import("graphql").DocumentNode;

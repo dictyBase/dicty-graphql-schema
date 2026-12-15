@@ -500,6 +500,16 @@ export type NumberOfPublicationsWithGene = {
   publications: Array<PublicationWithGene>;
 };
 
+export type Ontology = {
+  __typename?: 'Ontology';
+  definition: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  is_obsolete: Scalars['Boolean']['output'];
+  name: Scalars['String']['output'];
+  ontology: Scalars['String']['output'];
+  score: Scalars['Float']['output'];
+};
+
 export type Order = {
   __typename?: 'Order';
   comments?: Maybe<Scalars['String']['output']>;
@@ -643,6 +653,7 @@ export type Query = {
   geneGeneralInformation?: Maybe<GeneGeneralInfo>;
   geneOntologyAnnotation?: Maybe<Array<GoAnnotation>>;
   listContentByNamespace: Array<Content>;
+  listOntologies: Array<Ontology>;
   listOrders?: Maybe<OrderListWithCursor>;
   listOrganisms?: Maybe<Array<Organism>>;
   listPermissions?: Maybe<Array<Permission>>;
@@ -717,6 +728,14 @@ export type QueryGeneOntologyAnnotationArgs = {
 export type QueryListContentByNamespaceArgs = {
   limit?: InputMaybe<Scalars['Int']['input']>;
   namespace: Scalars['String']['input'];
+};
+
+
+export type QueryListOntologiesArgs = {
+  include_obsolete?: InputMaybe<Scalars['Boolean']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  namespace: Scalars['String']['input'];
+  searchTerm: Scalars['String']['input'];
 };
 
 
@@ -1369,6 +1388,16 @@ export type ListStrainsWithGeneQueryVariables = Exact<{
 
 
 export type ListStrainsWithGeneQuery = { __typename?: 'Query', listStrainsWithGene?: Array<{ __typename?: 'Strain', id: string, label: string, characteristics?: Array<string> | null, in_stock: boolean, phenotypes?: Array<{ __typename?: 'Phenotype', phenotype: string, publication?: { __typename?: 'Publication', id: string, title: string, journal: string, pages?: string | null, volume?: string | null, pub_date?: string | null, authors: Array<{ __typename?: 'Author', last_name: string, rank?: string | null }> } | null }> | null }> | null };
+
+export type ListOntologiesQueryVariables = Exact<{
+  namespace: Scalars['String']['input'];
+  searchTerm: Scalars['String']['input'];
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  include_obsolete?: InputMaybe<Scalars['Boolean']['input']>;
+}>;
+
+
+export type ListOntologiesQuery = { __typename?: 'Query', listOntologies: Array<{ __typename?: 'Ontology', id: string, name: string, ontology: string, definition: string, is_obsolete: boolean, score: number }> };
 
 export type PublicationQueryVariables = Exact<{
   id: Scalars['ID']['input'];
@@ -2547,6 +2576,54 @@ export function useListStrainsWithGeneLazyQuery(baseOptions?: Apollo.LazyQueryHo
 export type ListStrainsWithGeneQueryHookResult = ReturnType<typeof useListStrainsWithGeneQuery>;
 export type ListStrainsWithGeneLazyQueryHookResult = ReturnType<typeof useListStrainsWithGeneLazyQuery>;
 export type ListStrainsWithGeneQueryResult = Apollo.QueryResult<ListStrainsWithGeneQuery, ListStrainsWithGeneQueryVariables>;
+export const ListOntologiesDocument = gql`
+    query ListOntologies($namespace: String!, $searchTerm: String!, $limit: Int, $include_obsolete: Boolean) {
+  listOntologies(
+    namespace: $namespace
+    searchTerm: $searchTerm
+    limit: $limit
+    include_obsolete: $include_obsolete
+  ) {
+    id
+    name
+    ontology
+    definition
+    is_obsolete
+    score
+  }
+}
+    `;
+
+/**
+ * __useListOntologiesQuery__
+ *
+ * To run a query within a React component, call `useListOntologiesQuery` and pass it any options that fit your needs.
+ * When your component renders, `useListOntologiesQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useListOntologiesQuery({
+ *   variables: {
+ *      namespace: // value for 'namespace'
+ *      searchTerm: // value for 'searchTerm'
+ *      limit: // value for 'limit'
+ *      include_obsolete: // value for 'include_obsolete'
+ *   },
+ * });
+ */
+export function useListOntologiesQuery(baseOptions: Apollo.QueryHookOptions<ListOntologiesQuery, ListOntologiesQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<ListOntologiesQuery, ListOntologiesQueryVariables>(ListOntologiesDocument, options);
+      }
+export function useListOntologiesLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<ListOntologiesQuery, ListOntologiesQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<ListOntologiesQuery, ListOntologiesQueryVariables>(ListOntologiesDocument, options);
+        }
+export type ListOntologiesQueryHookResult = ReturnType<typeof useListOntologiesQuery>;
+export type ListOntologiesLazyQueryHookResult = ReturnType<typeof useListOntologiesLazyQuery>;
+export type ListOntologiesQueryResult = Apollo.QueryResult<ListOntologiesQuery, ListOntologiesQueryVariables>;
 export const PublicationDocument = gql`
     query Publication($id: ID!) {
   publication(id: $id) {

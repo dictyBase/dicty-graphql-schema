@@ -498,6 +498,16 @@ export type NumberOfPublicationsWithGene = {
   publications: Array<PublicationWithGene>;
 };
 
+export type Ontology = {
+  __typename?: 'Ontology';
+  definition: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  is_obsolete: Scalars['Boolean']['output'];
+  name: Scalars['String']['output'];
+  ontology: Scalars['String']['output'];
+  score: Scalars['Float']['output'];
+};
+
 export type Order = {
   __typename?: 'Order';
   comments?: Maybe<Scalars['String']['output']>;
@@ -641,6 +651,7 @@ export type Query = {
   geneGeneralInformation?: Maybe<GeneGeneralInfo>;
   geneOntologyAnnotation?: Maybe<Array<GoAnnotation>>;
   listContentByNamespace: Array<Content>;
+  listOntologies: Array<Ontology>;
   listOrders?: Maybe<OrderListWithCursor>;
   listOrganisms?: Maybe<Array<Organism>>;
   listPermissions?: Maybe<Array<Permission>>;
@@ -715,6 +726,14 @@ export type QueryGeneOntologyAnnotationArgs = {
 export type QueryListContentByNamespaceArgs = {
   limit?: InputMaybe<Scalars['Int']['input']>;
   namespace: Scalars['String']['input'];
+};
+
+
+export type QueryListOntologiesArgs = {
+  include_obsolete?: InputMaybe<Scalars['Boolean']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  namespace: Scalars['String']['input'];
+  searchTerm: Scalars['String']['input'];
 };
 
 
@@ -1367,6 +1386,16 @@ export type ListStrainsWithGeneQueryVariables = Exact<{
 
 
 export type ListStrainsWithGeneQuery = { __typename?: 'Query', listStrainsWithGene?: Array<{ __typename?: 'Strain', id: string, label: string, characteristics?: Array<string> | null, in_stock: boolean, phenotypes?: Array<{ __typename?: 'Phenotype', phenotype: string, publication?: { __typename?: 'Publication', id: string, title: string, journal: string, pages?: string | null, volume?: string | null, pub_date?: any | null, authors: Array<{ __typename?: 'Author', last_name: string, rank?: string | null }> } | null }> | null }> | null };
+
+export type ListOntologiesQueryVariables = Exact<{
+  namespace: Scalars['String']['input'];
+  searchTerm: Scalars['String']['input'];
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  include_obsolete?: InputMaybe<Scalars['Boolean']['input']>;
+}>;
+
+
+export type ListOntologiesQuery = { __typename?: 'Query', listOntologies: Array<{ __typename?: 'Ontology', id: string, name: string, ontology: string, definition: string, is_obsolete: boolean, score: number }> };
 
 export type PublicationQueryVariables = Exact<{
   id: Scalars['ID']['input'];
@@ -2050,6 +2079,28 @@ export const mockGeneOntologyAnnotationQuery = (resolver: GraphQLResponseResolve
 export const mockListStrainsWithGeneQuery = (resolver: GraphQLResponseResolver<ListStrainsWithGeneQuery, ListStrainsWithGeneQueryVariables>, options?: RequestHandlerOptions) =>
   graphql.query<ListStrainsWithGeneQuery, ListStrainsWithGeneQueryVariables>(
     'ListStrainsWithGene',
+    resolver,
+    options
+  )
+
+/**
+ * @param resolver A function that accepts [resolver arguments](https://mswjs.io/docs/api/graphql#resolver-argument) and must always return the instruction on what to do with the intercepted request. ([see more](https://mswjs.io/docs/concepts/response-resolver#resolver-instructions))
+ * @param options Options object to customize the behavior of the mock. ([see more](https://mswjs.io/docs/api/graphql#handler-options))
+ * @see https://mswjs.io/docs/basics/response-resolver
+ * @example
+ * mockListOntologiesQuery(
+ *   ({ query, variables }) => {
+ *     const { namespace, searchTerm, limit, include_obsolete } = variables;
+ *     return HttpResponse.json({
+ *       data: { listOntologies }
+ *     })
+ *   },
+ *   requestOptions
+ * )
+ */
+export const mockListOntologiesQuery = (resolver: GraphQLResponseResolver<ListOntologiesQuery, ListOntologiesQueryVariables>, options?: RequestHandlerOptions) =>
+  graphql.query<ListOntologiesQuery, ListOntologiesQueryVariables>(
+    'ListOntologies',
     resolver,
     options
   )

@@ -140,6 +140,25 @@ type Query {
   listPhenotypeEnvironments(search: String!): [String!]!
   # List Phenotype Assays that match the provided search string
   listPhenotypeAssays(search: String!): [String!]!
+  # Ontology queries
+  #
+  # Searches ontology terms within the given namespace matching the
+  # provided searchTerm. Results are ranked by relevance score
+  # descending and term name ascending, and deduplicated by term.
+  #
+  # Constraints:
+  # - namespace is required and matched against the ontology namespace.
+  # - searchTerm is required and normalized by the server.
+  # - limit defaults to 50 when omitted and never exceeds 50.
+  # - include_obsolete defaults to false when omitted.
+  # - An empty list is returned when no terms match or the namespace
+  #   has no matching terms.
+  listOntologies(
+    namespace: String!
+    searchTerm: String!
+    limit: Int
+    include_obsolete: Boolean
+  ): [Ontology!]!
   # User queries
   user(id: ID!): User
   userByEmail(email: String!): User
