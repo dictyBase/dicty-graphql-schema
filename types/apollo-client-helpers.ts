@@ -173,6 +173,15 @@ export type NumberOfPublicationsWithGeneFieldPolicy = {
 	num_pubs?: FieldPolicy<any> | FieldReadFunction<any>,
 	publications?: FieldPolicy<any> | FieldReadFunction<any>
 };
+export type OntologyKeySpecifier = ('definition' | 'id' | 'is_obsolete' | 'name' | 'ontology' | 'score' | OntologyKeySpecifier)[];
+export type OntologyFieldPolicy = {
+	definition?: FieldPolicy<any> | FieldReadFunction<any>,
+	id?: FieldPolicy<any> | FieldReadFunction<any>,
+	is_obsolete?: FieldPolicy<any> | FieldReadFunction<any>,
+	name?: FieldPolicy<any> | FieldReadFunction<any>,
+	ontology?: FieldPolicy<any> | FieldReadFunction<any>,
+	score?: FieldPolicy<any> | FieldReadFunction<any>
+};
 export type OrderKeySpecifier = ('comments' | 'consumer' | 'consumer_info' | 'courier' | 'courier_account' | 'created_at' | 'id' | 'items' | 'payer' | 'payer_info' | 'payment' | 'purchase_order_num' | 'purchaser' | 'status' | 'updated_at' | OrderKeySpecifier)[];
 export type OrderFieldPolicy = {
 	comments?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -286,13 +295,14 @@ export type PublicationWithGeneFieldPolicy = {
 	title?: FieldPolicy<any> | FieldReadFunction<any>,
 	volume?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type QueryKeySpecifier = ('content' | 'contentBySlug' | 'geneGeneralInformation' | 'geneOntologyAnnotation' | 'listContentByNamespace' | 'listOrders' | 'listOrganisms' | 'listPermissions' | 'listPhenotypeAssays' | 'listPhenotypeEnvironments' | 'listPhenotypes' | 'listPlasmids' | 'listPlasmidsWithAnnotation' | 'listPublicationsWithGene' | 'listRecentPlasmids' | 'listRecentPublications' | 'listRecentStrains' | 'listRoles' | 'listStockSuggestions' | 'listStrains' | 'listStrainsWithAnnotation' | 'listStrainsWithGene' | 'listUsers' | 'order' | 'organism' | 'permission' | 'plasmid' | 'publication' | 'recentStockSearches' | 'role' | 'searchPhenotypes' | 'searchStocks' | 'strain' | 'user' | 'userByEmail' | QueryKeySpecifier)[];
+export type QueryKeySpecifier = ('content' | 'contentBySlug' | 'geneGeneralInformation' | 'geneOntologyAnnotation' | 'listContentByNamespace' | 'listOntologies' | 'listOrders' | 'listOrganisms' | 'listPermissions' | 'listPhenotypeAssays' | 'listPhenotypeEnvironments' | 'listPhenotypes' | 'listPlasmids' | 'listPlasmidsWithAnnotation' | 'listPublicationsWithGene' | 'listRecentPlasmids' | 'listRecentPublications' | 'listRecentStrains' | 'listRoles' | 'listStockSuggestions' | 'listStrains' | 'listStrainsWithAnnotation' | 'listStrainsWithGene' | 'listUsers' | 'order' | 'organism' | 'permission' | 'plasmid' | 'publication' | 'recentStockSearches' | 'role' | 'searchPhenotypes' | 'searchStocks' | 'strain' | 'user' | 'userByEmail' | QueryKeySpecifier)[];
 export type QueryFieldPolicy = {
 	content?: FieldPolicy<any> | FieldReadFunction<any>,
 	contentBySlug?: FieldPolicy<any> | FieldReadFunction<any>,
 	geneGeneralInformation?: FieldPolicy<any> | FieldReadFunction<any>,
 	geneOntologyAnnotation?: FieldPolicy<any> | FieldReadFunction<any>,
 	listContentByNamespace?: FieldPolicy<any> | FieldReadFunction<any>,
+	listOntologies?: FieldPolicy<any> | FieldReadFunction<any>,
 	listOrders?: FieldPolicy<any> | FieldReadFunction<any>,
 	listOrganisms?: FieldPolicy<any> | FieldReadFunction<any>,
 	listPermissions?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -553,6 +563,10 @@ export type StrictTypedTypePolicies = {
 	NumberOfPublicationsWithGene?: Omit<TypePolicy, "fields" | "keyFields"> & {
 		keyFields?: false | NumberOfPublicationsWithGeneKeySpecifier | (() => undefined | NumberOfPublicationsWithGeneKeySpecifier),
 		fields?: NumberOfPublicationsWithGeneFieldPolicy,
+	},
+	Ontology?: Omit<TypePolicy, "fields" | "keyFields"> & {
+		keyFields?: false | OntologyKeySpecifier | (() => undefined | OntologyKeySpecifier),
+		fields?: OntologyFieldPolicy,
 	},
 	Order?: Omit<TypePolicy, "fields" | "keyFields"> & {
 		keyFields?: false | OrderKeySpecifier | (() => undefined | OrderKeySpecifier),
