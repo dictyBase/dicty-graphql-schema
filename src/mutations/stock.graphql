@@ -64,3 +64,8 @@ mutation UpdateStrainPhenotype($strainId: ID!, $target: UpdateStrainPhenotypeTar
   }
 }
 
+mutation DeleteStrainPhenotype($strainId: ID!, $input: DeleteStrainPhenotypeInput!) {
+  deleteStrainPhenotype(strainId: $strainId, input: $input) {
+    success 
+  }
+}
