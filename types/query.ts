@@ -157,6 +157,13 @@ export const UpdateStrainPhenotype = gql`
   }
 }
     `;
+export const DeleteStrainPhenotype = gql`
+    mutation DeleteStrainPhenotype($strainId: ID!, $input: DeleteStrainPhenotypeInput!) {
+  deleteStrainPhenotype(strainId: $strainId, input: $input) {
+    success
+  }
+}
+    `;
 export const UploadFile = gql`
     mutation UploadFile($file: Upload!) {
   uploadFile(file: $file) {

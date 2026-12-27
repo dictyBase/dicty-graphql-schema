@@ -10,6 +10,7 @@ export declare const CreateStrain: import("graphql").DocumentNode;
 export declare const UpdateStrain: import("graphql").DocumentNode;
 export declare const AddStrainPhenotype: import("graphql").DocumentNode;
 export declare const UpdateStrainPhenotype: import("graphql").DocumentNode;
+export declare const DeleteStrainPhenotype: import("graphql").DocumentNode;
 export declare const UploadFile: import("graphql").DocumentNode;
 export declare const CreateUser: import("graphql").DocumentNode;
 export declare const UpdateUser: import("graphql").DocumentNode;

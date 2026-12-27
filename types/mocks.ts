@@ -1284,6 +1284,14 @@ export type UpdateStrainPhenotypeMutationVariables = Exact<{
 
 export type UpdateStrainPhenotypeMutation = { __typename?: 'Mutation', updateStrainPhenotype?: { __typename?: 'Strain', id: string, label: string, phenotypes?: Array<{ __typename?: 'Phenotype', phenotype: string, environment?: string | null, assay?: string | null, note?: string | null, publication?: { __typename?: 'Publication', id: string, pub_date?: any | null, title: string, journal: string, volume?: string | null, pages?: string | null, authors: Array<{ __typename?: 'Author', last_name: string }> } | null }> | null } | null };
 
+export type DeleteStrainPhenotypeMutationVariables = Exact<{
+  strainId: Scalars['ID']['input'];
+  input: DeleteStrainPhenotypeInput;
+}>;
+
+
+export type DeleteStrainPhenotypeMutation = { __typename?: 'Mutation', deleteStrainPhenotype: { __typename?: 'DeleteStrainPhenotype', success: boolean } };
+
 export type UploadFileMutationVariables = Exact<{
   file: Scalars['Upload']['input'];
 }>;
@@ -1787,6 +1795,28 @@ export const mockAddStrainPhenotypeMutation = (resolver: GraphQLResponseResolver
 export const mockUpdateStrainPhenotypeMutation = (resolver: GraphQLResponseResolver<UpdateStrainPhenotypeMutation, UpdateStrainPhenotypeMutationVariables>, options?: RequestHandlerOptions) =>
   graphql.mutation<UpdateStrainPhenotypeMutation, UpdateStrainPhenotypeMutationVariables>(
     'UpdateStrainPhenotype',
+    resolver,
+    options
+  )
+
+/**
+ * @param resolver A function that accepts [resolver arguments](https://mswjs.io/docs/api/graphql#resolver-argument) and must always return the instruction on what to do with the intercepted request. ([see more](https://mswjs.io/docs/concepts/response-resolver#resolver-instructions))
+ * @param options Options object to customize the behavior of the mock. ([see more](https://mswjs.io/docs/api/graphql#handler-options))
+ * @see https://mswjs.io/docs/basics/response-resolver
+ * @example
+ * mockDeleteStrainPhenotypeMutation(
+ *   ({ query, variables }) => {
+ *     const { strainId, input } = variables;
+ *     return HttpResponse.json({
+ *       data: { deleteStrainPhenotype }
+ *     })
+ *   },
+ *   requestOptions
+ * )
+ */
+export const mockDeleteStrainPhenotypeMutation = (resolver: GraphQLResponseResolver<DeleteStrainPhenotypeMutation, DeleteStrainPhenotypeMutationVariables>, options?: RequestHandlerOptions) =>
+  graphql.mutation<DeleteStrainPhenotypeMutation, DeleteStrainPhenotypeMutationVariables>(
+    'DeleteStrainPhenotype',
     resolver,
     options
   )

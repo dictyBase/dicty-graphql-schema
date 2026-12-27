@@ -1286,6 +1286,14 @@ export type UpdateStrainPhenotypeMutationVariables = Exact<{
 
 export type UpdateStrainPhenotypeMutation = { __typename?: 'Mutation', updateStrainPhenotype?: { __typename?: 'Strain', id: string, label: string, phenotypes?: Array<{ __typename?: 'Phenotype', phenotype: string, environment?: string | null, assay?: string | null, note?: string | null, publication?: { __typename?: 'Publication', id: string, pub_date?: string | null, title: string, journal: string, volume?: string | null, pages?: string | null, authors: Array<{ __typename?: 'Author', last_name: string }> } | null }> | null } | null };
 
+export type DeleteStrainPhenotypeMutationVariables = Exact<{
+  strainId: Scalars['ID']['input'];
+  input: DeleteStrainPhenotypeInput;
+}>;
+
+
+export type DeleteStrainPhenotypeMutation = { __typename?: 'Mutation', deleteStrainPhenotype: { __typename?: 'DeleteStrainPhenotype', success: boolean } };
+
 export type UploadFileMutationVariables = Exact<{
   file: Scalars['Upload']['input'];
 }>;
@@ -2004,6 +2012,40 @@ export function useUpdateStrainPhenotypeMutation(baseOptions?: Apollo.MutationHo
 export type UpdateStrainPhenotypeMutationHookResult = ReturnType<typeof useUpdateStrainPhenotypeMutation>;
 export type UpdateStrainPhenotypeMutationResult = Apollo.MutationResult<UpdateStrainPhenotypeMutation>;
 export type UpdateStrainPhenotypeMutationOptions = Apollo.BaseMutationOptions<UpdateStrainPhenotypeMutation, UpdateStrainPhenotypeMutationVariables>;
+export const DeleteStrainPhenotypeDocument = gql`
+    mutation DeleteStrainPhenotype($strainId: ID!, $input: DeleteStrainPhenotypeInput!) {
+  deleteStrainPhenotype(strainId: $strainId, input: $input) {
+    success
+  }
+}
+    `;
+export type DeleteStrainPhenotypeMutationFn = Apollo.MutationFunction<DeleteStrainPhenotypeMutation, DeleteStrainPhenotypeMutationVariables>;
+
+/**
+ * __useDeleteStrainPhenotypeMutation__
+ *
+ * To run a mutation, you first call `useDeleteStrainPhenotypeMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useDeleteStrainPhenotypeMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [deleteStrainPhenotypeMutation, { data, loading, error }] = useDeleteStrainPhenotypeMutation({
+ *   variables: {
+ *      strainId: // value for 'strainId'
+ *      input: // value for 'input'
+ *   },
+ * });
+ */
+export function useDeleteStrainPhenotypeMutation(baseOptions?: Apollo.MutationHookOptions<DeleteStrainPhenotypeMutation, DeleteStrainPhenotypeMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<DeleteStrainPhenotypeMutation, DeleteStrainPhenotypeMutationVariables>(DeleteStrainPhenotypeDocument, options);
+      }
+export type DeleteStrainPhenotypeMutationHookResult = ReturnType<typeof useDeleteStrainPhenotypeMutation>;
+export type DeleteStrainPhenotypeMutationResult = Apollo.MutationResult<DeleteStrainPhenotypeMutation>;
+export type DeleteStrainPhenotypeMutationOptions = Apollo.BaseMutationOptions<DeleteStrainPhenotypeMutation, DeleteStrainPhenotypeMutationVariables>;
 export const UploadFileDocument = gql`
     mutation UploadFile($file: Upload!) {
   uploadFile(file: $file) {
